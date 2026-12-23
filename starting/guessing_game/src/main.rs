@@ -19,7 +19,13 @@ fn main() {
         // I don't add \n after guess, because it is capturing the \n of the end of line
         println!("You guessed: {guess}The number was: {number_to_guess}");
 
-        let guess: u32 = guess.trim().parse().expect("Please try a number");
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) => num,
+            Err(_) => {
+                println!("Please input a valid number");
+                continue;
+            }
+        };
 
         match guess.cmp(&number_to_guess) {
             Ordering::Less => println!("Too small! try again"),
