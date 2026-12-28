@@ -9,19 +9,17 @@ fn main() {
     println!("Three hours in seconds {THREE_HOURS_IN_SECONDS}");
 
     let x = 5;
+    println!("shadowed x {x}");
 
     let y = &x;
-    println!("before shadowing {y}");
+    println!("y saved as &x (reference to x?) {y}"); // wrong, rust auto dereference.
+    println!("y saved as &x (reference to x!) {:p}", y); // wrong, rust auto dereference.
 
     let x = x + 1;
-    let t = &x;
-    println!("after shadowing {t}");
+    println!("after shadowing again {x}");
     {
         let x = x * 2;
-        let u = &x;
-        println!("after shadowing inner {u}");
+        println!("after shadowing inner x {x}");
         println!("The value of x in the inner scope is: {x}");
     }
-
-    println!("The value of x is: {x}");
 }
